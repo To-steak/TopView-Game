@@ -27,7 +27,7 @@ namespace TopView.Systems
         /// <param name="pickupRadius">플레이어 중심에서 전리품을 획득하는 반경(유닛, XZ)</param>
         /// <param name="despawnRequests">전리품 소멸 요청 큐</param>
         /// <param name="pickedUpRecords">전리품을 획득한 기록 목록</param>
-        public static void Tick(EntityStorage storage, ref GameProgressComponent progress, float pickupRadius, Queue<LootDespawnRequest> despawnRequests, List<LootPickedUpRecord> pickedUpRecords)
+        public static void Tick(EntityStorage storage, ref GameProgressSingletonComponent progress, float pickupRadius, Queue<LootDespawnRequest> despawnRequests, List<LootPickedUpRecord> pickedUpRecords)
         {
             float sqrPickupRadius = pickupRadius * pickupRadius;
             for (int playerIndex = 0; playerIndex < storage.entities.Length; playerIndex++)
@@ -67,7 +67,7 @@ namespace TopView.Systems
         }
 
         // 전리품의 효과를 적용한다. 효과를 받을 수 없어 바닥에 남길 전리품이면 false를 돌려준다.
-        private static bool TryApply(in LootComponent loot, ref GameProgressComponent progress, ref HealthComponent health, Entity[] weaponEntities, in PlayerWeaponSlotsComponent weaponSlots)
+        private static bool TryApply(in LootComponent loot, ref GameProgressSingletonComponent progress, ref HealthComponent health, Entity[] weaponEntities, in PlayerWeaponSlotsComponent weaponSlots)
         {
             switch (loot.kind)
             {

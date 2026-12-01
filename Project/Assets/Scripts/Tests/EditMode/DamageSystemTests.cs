@@ -12,7 +12,7 @@ namespace TopView.Tests.EditMode
     public class DamageSystemTests
     {
         private EntityStorage _storage;
-        private GameProgressComponent _progress;
+        private GameProgressSingletonComponent _progress;
         private Queue<DamageRequest> _playerDamageRequests;
         private Queue<DamageRequest> _enemyDamageRequests;
         private List<EnemyDamagedRecord> _enemyDamagedRecords;
@@ -30,7 +30,7 @@ namespace TopView.Tests.EditMode
         public void SetUp()
         {
             _storage = new EntityStorage(0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0);
-            _progress = new GameProgressComponent { phase = GamePhase.Playing };
+            _progress = new GameProgressSingletonComponent { phase = GamePhase.Playing };
             _playerDamageRequests = new Queue<DamageRequest>();
             _enemyDamageRequests = new Queue<DamageRequest>();
             _enemyDamagedRecords = new List<EnemyDamagedRecord>();

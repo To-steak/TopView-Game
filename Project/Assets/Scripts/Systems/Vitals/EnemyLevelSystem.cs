@@ -10,7 +10,7 @@ namespace TopView.Systems
         /// </summary>
         /// <param name="enemyLevelUpIntervalTicks">적 레벨이 1 오르는 간격(틱)</param>
         /// <param name="progress">한 판의 진행 상태</param>
-        public static void Tick(int enemyLevelUpIntervalTicks, ref GameProgressComponent progress)
+        public static void Tick(int enemyLevelUpIntervalTicks, ref GameProgressSingletonComponent progress)
         {
             progress.enemyLevelUpRemainingTicks--;
             if (progress.enemyLevelUpRemainingTicks > 0)

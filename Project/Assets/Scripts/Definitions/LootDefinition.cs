@@ -8,7 +8,7 @@ namespace TopView.Definitions
     public class LootDefinition : ScriptableObject
     {
         // 전리품 규칙 값
-        public LootRuleComponent rule;
+        public LootRuleSingletonComponent rule;
         // LootView가 붙은 골드 프리팹
         public GameObject goldViewPrefab;
         // LootView가 붙은 회복 아이템 프리팹

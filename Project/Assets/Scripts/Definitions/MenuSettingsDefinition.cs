@@ -8,7 +8,7 @@ namespace TopView.Definitions
     public class MenuSettingsDefinition : ScriptableObject
     {
         // 메뉴 흐름 값
-        public MenuRuleComponent rule = new MenuRuleComponent
+        public MenuRuleSingletonComponent rule = new MenuRuleSingletonComponent
         {
             worldSceneName = "World",
             menuSceneName = "Menu",

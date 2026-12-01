@@ -13,7 +13,7 @@ namespace TopView.Core
         [SerializeField] private MenuSettingsDefinition _menuSettingsDefinition;
 
         // Awake에서 Menu Settings Definition에서 복사한 씬 흐름 값
-        private MenuRuleComponent _rule;
+        private MenuRuleSingletonComponent _rule;
         // 흐름 값을 복사했는지. Menu Settings Definition이 없으면 false이고, 이때는 씬을 바꾸는 명령을 버린다
         private bool _hasRule;
         // 시작 버튼으로 로딩을 요청했다. 이때부터 로딩 화면을 보인다

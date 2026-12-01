@@ -10,7 +10,7 @@ namespace TopView.Tests.EditMode
     public class PlayerLocationSystemTests
     {
         private EntityStorage _storage;
-        private PlayerLocationComponent _playerLocation;
+        private PlayerLocationSingletonComponent _playerLocation;
 
         private const int PLAYER_INDEX = 0;
 

@@ -13,7 +13,7 @@ namespace TopView.Utilities
         /// <param name="volume">바꿀 볼륨</param>
         /// <param name="command">볼륨 명령</param>
         /// <returns>명령의 값이 0~1 안이었으면 true. 범위 밖이라 맞췄으면 false</returns>
-        public static bool Apply(ref AudioVolumeComponent volume, in SettingsCommand command)
+        public static bool Apply(ref AudioVolumeSingletonComponent volume, in SettingsCommand command)
         {
             float clampedVolume = Mathf.Clamp01(command.value);
             switch (command.type)

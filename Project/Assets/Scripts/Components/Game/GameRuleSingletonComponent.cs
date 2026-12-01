@@ -4,7 +4,7 @@ namespace TopView.Components
 {
     // 한 판의 규칙 값. 판 시작 때 Definition에서 World로 복사한다.
     [Serializable]
-    public struct GameRuleComponent
+    public struct GameRuleSingletonComponent
     {
         // 제한 시간(틱). 0이 되면 게임오버
         public int timeLimitTicks;

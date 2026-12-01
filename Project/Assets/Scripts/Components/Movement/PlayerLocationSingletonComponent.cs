@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TopView.Components
 {
     // 이번 틱에 적이 노리는 플레이어의 위치. 런타임 값이며 매 틱 PlayerLocationSystem이 다시 채운다.
-    public struct PlayerLocationComponent
+    public struct PlayerLocationSingletonComponent
     {
         // 살아 있는 플레이어가 있는지. false면 나머지 값은 기본값이다
         public bool hasPlayer;

@@ -27,7 +27,7 @@ namespace TopView.Systems
         /// <param name="projectileSpawnRequests">직선 투사체 생성 요청 큐</param>
         /// <param name="meleeSpawnRequests">근접 판정 생성 요청 큐</param>
         /// <param name="attackCommittedRecords">이번 프레임에 적이 공격을 내보낸 기록</param>
-        public static void Tick(EntityStorage storage, in PlayerLocationComponent playerLocation, Queue<EnemyStateChangeRequest> stateChangeRequests, Queue<StraightProjectileSpawnRequest> projectileSpawnRequests, Queue<MeleeSpawnRequest> meleeSpawnRequests, List<EnemyAttackCommittedRecord> attackCommittedRecords)
+        public static void Tick(EntityStorage storage, in PlayerLocationSingletonComponent playerLocation, Queue<EnemyStateChangeRequest> stateChangeRequests, Queue<StraightProjectileSpawnRequest> projectileSpawnRequests, Queue<MeleeSpawnRequest> meleeSpawnRequests, List<EnemyAttackCommittedRecord> attackCommittedRecords)
         {
             bool hasPlayer = playerLocation.hasPlayer;
             Vector3 playerPosition = playerLocation.position;

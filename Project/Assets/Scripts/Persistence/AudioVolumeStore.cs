@@ -14,9 +14,9 @@ namespace TopView.Persistence
         /// </summary>
         /// <param name="settings">볼륨 설정값</param>
         /// <returns>불러온 볼륨</returns>
-        public static AudioVolumeComponent Load(in AudioSettingsComponent settings)
+        public static AudioVolumeSingletonComponent Load(in AudioSettingsComponent settings)
         {
-            return new AudioVolumeComponent
+            return new AudioVolumeSingletonComponent
             {
                 musicVolume = LoadVolume(MUSIC_VOLUME_KEY, settings.startingMusicVolume),
                 soundEffectVolume = LoadVolume(SOUND_EFFECT_VOLUME_KEY, settings.startingSoundEffectVolume)
@@ -27,7 +27,7 @@ namespace TopView.Persistence
         /// 볼륨을 저장하고 디스크에 쓴다.
         /// </summary>
         /// <param name="volume">저장할 볼륨</param>
-        public static void Save(in AudioVolumeComponent volume)
+        public static void Save(in AudioVolumeSingletonComponent volume)
         {
             PlayerPrefs.SetFloat(MUSIC_VOLUME_KEY, volume.musicVolume);
             PlayerPrefs.SetFloat(SOUND_EFFECT_VOLUME_KEY, volume.soundEffectVolume);

@@ -19,7 +19,7 @@ namespace TopView.Tests.PlayMode
         private WorldTestScene _scene;
         private App _app;
         private bool _hasStoredVolume;
-        private AudioVolumeComponent _storedVolume;
+        private AudioVolumeSingletonComponent _storedVolume;
 
         // App의 설정 명령 목록. App이 Update에서 소비한다
         private List<SettingsCommand> SettingsCommands => PrivateFieldAccess.Read<List<SettingsCommand>>(_app, "_settingsCommands");
@@ -29,7 +29,7 @@ namespace TopView.Tests.PlayMode
         private bool IsVolumeSavable => PrivateFieldAccess.Read<AudioVolumeViewContext>(_app, "_audioVolumeViewContext") != null;
 
         // 저장소에 저장된 볼륨. 저장된 값이 없으면 시작값이다. 쓰면 그 값을 저장소에 저장한다(테스트가 바꾼 값을 되돌릴 때 쓴다)
-        private AudioVolumeComponent StoredVolume
+        private AudioVolumeSingletonComponent StoredVolume
         {
             get => AudioVolumeStore.Load(in PrivateFieldAccess.Read<AudioSettingsDefinition>(_app, "_audioSettingsDefinition").settings);
             set => AudioVolumeStore.Save(in value);
@@ -108,7 +108,7 @@ namespace TopView.Tests.PlayMode
         // 설정 화면은 일시정지 중에만 열리므로 일시정지를 걸고 연 뒤, 배경음악 볼륨을 바꾼다. App이 Update에서 명령을 소비하도록 프레임을 넘긴다.
         private IEnumerator OpenSettingsAndSetMusicVolume(float musicVolume)
         {
-            GameProgressComponent progress = _scene.Progress;
+            GameProgressSingletonComponent progress = _scene.Progress;
             progress.isPaused = true;
             _scene.Progress = progress;
             SettingsCommands.Add(new SettingsCommand { type = SettingsCommandType.Open });

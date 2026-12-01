@@ -13,7 +13,7 @@ namespace TopView.Systems
         /// </summary>
         /// <param name="progress">한 판의 진행 상태</param>
         /// <param name="pauseCommands">일시정지 명령 목록</param>
-        public static void Tick(ref GameProgressComponent progress, List<PauseCommand> pauseCommands)
+        public static void Tick(ref GameProgressSingletonComponent progress, List<PauseCommand> pauseCommands)
         {
             for (int commandIndex = 0; commandIndex < pauseCommands.Count; commandIndex++)
             {
@@ -24,7 +24,7 @@ namespace TopView.Systems
 
         // 판이 끝난 뒤의 입력은 정상적으로 무시한다. 강화 화면은 ESC 일시정지와 같은 일시정지에 화면만 다르게 보인다.
         // 이미 일시정지 중에 강화 화면을 열거나, 열려 있지 않은 강화 화면을 닫는 명령은 늦게 도착한 입력이라 정상적으로 무시한다
-        private static void Apply(ref GameProgressComponent progress, PauseCommandType type)
+        private static void Apply(ref GameProgressSingletonComponent progress, PauseCommandType type)
         {
             if (progress.phase != GamePhase.Playing)
             {

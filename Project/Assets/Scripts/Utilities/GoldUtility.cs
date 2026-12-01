@@ -11,7 +11,7 @@ namespace TopView.Utilities
         /// <param name="progress">한 판의 진행 상태. 골드를 고친다</param>
         /// <param name="amount">더할 골드. 음수면 뺀다</param>
         /// <returns>최댓값을 넘어 멈췄으면 true</returns>
-        public static bool Add(ref GameProgressComponent progress, int amount)
+        public static bool Add(ref GameProgressSingletonComponent progress, int amount)
         {
             long gold = (long)progress.gold + amount;
             bool isOverflowed = gold > int.MaxValue;

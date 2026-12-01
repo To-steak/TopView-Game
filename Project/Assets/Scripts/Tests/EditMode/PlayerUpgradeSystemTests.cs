@@ -11,7 +11,7 @@ namespace TopView.Tests.EditMode
     public class PlayerUpgradeSystemTests
     {
         private EntityStorage _storage;
-        private GameProgressComponent _progress;
+        private GameProgressSingletonComponent _progress;
         private List<PlayerUpgradeCommand> _commands;
 
         private const int PLAYER_INDEX = 0;
@@ -27,7 +27,7 @@ namespace TopView.Tests.EditMode
         public void SetUp()
         {
             _storage = new EntityStorage(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-            _progress = new GameProgressComponent { phase = GamePhase.Playing, isPaused = true, isUpgradeOpen = true, gold = GOLD };
+            _progress = new GameProgressSingletonComponent { phase = GamePhase.Playing, isPaused = true, isUpgradeOpen = true, gold = GOLD };
             _commands = new List<PlayerUpgradeCommand> { new PlayerUpgradeCommand { type = PlayerUpgradeCommandType.MaxHealth } };
         }
 

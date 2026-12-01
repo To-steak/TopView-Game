@@ -14,7 +14,7 @@ namespace TopView.Systems
         /// </summary>
         /// <param name="storage">엔티티 저장소. 플레이어(PlayerActionState, Position, Body)만 처리한다</param>
         /// <param name="playerLocation">기록할 플레이어 위치</param>
-        public static void Tick(EntityStorage storage, ref PlayerLocationComponent playerLocation)
+        public static void Tick(EntityStorage storage, ref PlayerLocationSingletonComponent playerLocation)
         {
             playerLocation = default;
 

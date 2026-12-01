@@ -4,7 +4,7 @@ namespace TopView.Components
 {
     // 씬 흐름 값. App이 시작할 때 Definition에서 복사한다.
     [Serializable]
-    public struct MenuRuleComponent
+    public struct MenuRuleSingletonComponent
     {
         // 시작 버튼으로 불러올 씬 이름. Build Settings에 등록되어 있어야 한다
         public string worldSceneName;

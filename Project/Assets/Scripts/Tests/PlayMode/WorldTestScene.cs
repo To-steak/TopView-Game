@@ -41,16 +41,16 @@ namespace TopView.Tests.PlayMode
 
         // 한 판의 규칙 값. 판을 준비할 때 Definition에서 복사한 값이라, 테스트가 Definition 수치에 기대지 않으려면 여기서 바꾼다.
         // struct라 읽은 값은 복사본이다. 고친 뒤 다시 넣는다
-        public GameRuleComponent Rule
+        public GameRuleSingletonComponent Rule
         {
-            get => PrivateFieldAccess.Read<GameRuleComponent>(world, "_rule");
+            get => PrivateFieldAccess.Read<GameRuleSingletonComponent>(world, "_rule");
             set => PrivateFieldAccess.Write(world, "_rule", value);
         }
 
         // 한 판의 진행 상태. struct라 읽은 값은 복사본이다. 고친 뒤 다시 넣는다
-        public GameProgressComponent Progress
+        public GameProgressSingletonComponent Progress
         {
-            get => PrivateFieldAccess.Read<GameProgressComponent>(world, "_progress");
+            get => PrivateFieldAccess.Read<GameProgressSingletonComponent>(world, "_progress");
             set => PrivateFieldAccess.Write(world, "_progress", value);
         }
 

@@ -22,7 +22,7 @@ namespace TopView.Systems
         /// <param name="playerDamageRequests">플레이어 피해 요청 큐</param>
         /// <param name="enemyDamageRequests">적 피해 요청 큐</param>
         /// <param name="enemyDamagedRecords">적이 피해를 받은 기록 목록</param>
-        public static void Tick(ref GameProgressComponent progress, EntityStorage storage, Queue<DamageRequest> playerDamageRequests, Queue<DamageRequest> enemyDamageRequests, List<EnemyDamagedRecord> enemyDamagedRecords)
+        public static void Tick(ref GameProgressSingletonComponent progress, EntityStorage storage, Queue<DamageRequest> playerDamageRequests, Queue<DamageRequest> enemyDamageRequests, List<EnemyDamagedRecord> enemyDamagedRecords)
         {
             if (progress.phase != GamePhase.Playing)
             {
@@ -111,7 +111,7 @@ namespace TopView.Systems
         }
 
         // 처치한 대상의 레벨에 맞는 점수를 반올림해 더한다.
-        private static void AddKillScore(ref GameProgressComponent progress, in LevelScalingComponent score, int level)
+        private static void AddKillScore(ref GameProgressSingletonComponent progress, in LevelScalingComponent score, int level)
         {
             progress.score += Mathf.RoundToInt(LevelScalingUtility.GetValue(in score, level));
         }

@@ -19,7 +19,7 @@ namespace TopView.Systems
         /// <param name="storage">엔티티 저장소. 살아 있는(Die가 아닌) 첫 플레이어(PlayerActionState)의 health, mana, playerUpgradeLevels를 고치고 playerVitals, playerUpgrade, weaponSlots를 읽는다. 무기 강화면 그 무기의 upgradeLevel과 탄창이 있는 무기(Magazine, MagazineState, WeaponUpgrade)의 magazineState를 고친다</param>
         /// <param name="progress">한 판의 진행 상태. 골드를 쓴다</param>
         /// <param name="playerUpgradeCommands">플레이어 강화 명령 목록</param>
-        public static void Tick(EntityStorage storage, ref GameProgressComponent progress, List<PlayerUpgradeCommand> playerUpgradeCommands)
+        public static void Tick(EntityStorage storage, ref GameProgressSingletonComponent progress, List<PlayerUpgradeCommand> playerUpgradeCommands)
         {
             // 강화 화면이 닫힌 뒤나 플레이어가 죽은 뒤에 남은 명령은 정상적으로 무시한다
             if (progress.isUpgradeOpen && TryFindAlivePlayer(storage, out int playerIndex))
@@ -51,7 +51,7 @@ namespace TopView.Systems
         }
 
         // 버튼은 최대 레벨이거나 골드가 모자라면 눌리지 않으므로, 여기서 막히는 명령은 경고하고 버린다
-        private static void Apply(ref PlayerUpgradeLevelsComponent levels, ref HealthComponent health, ref ManaComponent mana, in PlayerWeaponSlotsComponent weaponSlots, ref GameProgressComponent progress, in PlayerVitalsComponent vitals, in PlayerUpgradeComponent upgrade, Entity[] weaponEntities, in PlayerUpgradeCommand command)
+        private static void Apply(ref PlayerUpgradeLevelsComponent levels, ref HealthComponent health, ref ManaComponent mana, in PlayerWeaponSlotsComponent weaponSlots, ref GameProgressSingletonComponent progress, in PlayerVitalsComponent vitals, in PlayerUpgradeComponent upgrade, Entity[] weaponEntities, in PlayerUpgradeCommand command)
         {
             if (!TryGetLevel(in levels, in weaponSlots, weaponEntities, in command, out int level))
             {

@@ -1,7 +1,7 @@
 namespace TopView.Components
 {
     // 런타임 값. 한 판의 진행 상태. 판 시작 때 Core가 만들고 System이 바꾼다.
-    public struct GameProgressComponent
+    public struct GameProgressSingletonComponent
     {
         // 진행 단계
         public GamePhase phase;

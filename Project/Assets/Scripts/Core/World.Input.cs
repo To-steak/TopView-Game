@@ -13,7 +13,7 @@ namespace TopView.Core
         private PlayerActions _playerActions;
 
         // ESC를 누르면 설정 화면이 열려 있으면 닫고, 강화 화면이 열려 있으면 닫고, 일시정지 중이면 풀고, 아니면 일시정지한다. 판이 끝난 뒤에는 정상적으로 무시한다
-        private void ReadEscapeInput(CommandBuffer commandBuffer, List<SettingsCommand> settingsCommands, bool isSettingsOpen, in GameProgressComponent progress)
+        private void ReadEscapeInput(CommandBuffer commandBuffer, List<SettingsCommand> settingsCommands, bool isSettingsOpen, in GameProgressSingletonComponent progress)
         {
             if (!_playerActions.UserInterface.Escape.WasPerformedThisFrame() || progress.phase != GamePhase.Playing)
             {
@@ -37,7 +37,7 @@ namespace TopView.Core
         }
 
         // Tab을 누르면 강화 화면이 열려 있으면 닫고, 일시정지 중이 아니면 연다. ESC로 일시정지한 중이나 판이 끝난 뒤에는 정상적으로 무시한다
-        private void ReadUpgradeInput(CommandBuffer commandBuffer, in GameProgressComponent progress)
+        private void ReadUpgradeInput(CommandBuffer commandBuffer, in GameProgressSingletonComponent progress)
         {
             if (!_playerActions.UserInterface.Upgrade.WasPerformedThisFrame() || progress.phase != GamePhase.Playing)
             {

@@ -20,7 +20,7 @@ namespace TopView.Presentation.ViewSystems
         /// </summary>
         /// <param name="volume">반영할 볼륨</param>
         /// <param name="context">볼륨 반영 실행 상태</param>
-        public static void Present(in AudioVolumeComponent volume, AudioVolumeViewContext context)
+        public static void Present(in AudioVolumeSingletonComponent volume, AudioVolumeViewContext context)
         {
             if (context.mixer == null)
             {
