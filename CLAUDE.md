@@ -44,6 +44,8 @@ Claude는 코드, 도구, 기록, 문서만 쓴다. 만들고 수정하는 파�
   - 이유: 분석기는 Unity가 아닌 .NET 라이브러리로 빌드해야 해서, 소스를 `Assets` 안에 두면 Unity가 게임 코드로 컴파일하려 한다.
 - 리뷰와 테스트 도구: `Tools/CodeReview/`, `Tools/ReviewIssues/`, `Tools/Testing/`, 이슈 폼 `.github/ISSUE_TEMPLATE/`, 프로젝트 스킬 `.claude/skills/`
   - 도구를 고치기 전에 그 도구 폴더의 `README.md`를 읽는다. 함께 바꿔야 하는 파일이 거기 있다.
+- 컴포넌트 지도 도구: `Tools/ComponentMap/`. 컴포넌트마다 읽고, 쓰고, 넘기는 코드를 폴더별 표로 낸다. 결과 표는 `Docs/ComponentMap/`에 둔다.
+  - 이유: 분석기와 같이 .NET 프로그램으로 빌드해야 해서 `Assets` 밖에 둔다.
 - 기록: 리뷰 결과, 도구 측정처럼 이슈와 커밋이 근거로 가리키는 기록은 `Docs/` 아래에 둔다.
   - 이유: 이슈, 커밋, 테스트가 무엇을 근거로 했는지 저장소에서 따라갈 수 있어야 한다. 대화나 임시 폴더에만 있으면 사라진다.
 - 문서: 저장소의 `.md` 문서(루트 `README.md`, 이 문서 `CLAUDE.md`, 규칙 `.claude/rules/`)는 사용자와 함께 쓰고, 요청받은 부분만 고친다. 문장에는 저장소에서 확인한 사실만 쓴다.
