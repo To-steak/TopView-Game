@@ -50,7 +50,7 @@ namespace TopView.Tests.PlayMode
             yield return null;
             Assert.IsTrue(_scene.IsCrosshairApplied, "플레이 중에는 크로스헤어가 걸려 있어야 한다.");
 
-            GameProgressComponent progress = _scene.Progress;
+            GameProgressSingletonComponent progress = _scene.Progress;
 
             progress.phase = GamePhase.Lost;
 

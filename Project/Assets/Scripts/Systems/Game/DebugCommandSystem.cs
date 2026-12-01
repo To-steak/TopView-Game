@@ -14,7 +14,7 @@ namespace TopView.Systems
         /// </summary>
         /// <param name="progress">한 판의 진행 상태. 골드를 더한다</param>
         /// <param name="debugCommands">디버그 명령 목록</param>
-        public static void Tick(ref GameProgressComponent progress, List<DebugCommand> debugCommands)
+        public static void Tick(ref GameProgressSingletonComponent progress, List<DebugCommand> debugCommands)
         {
             for (int commandIndex = 0; commandIndex < debugCommands.Count; commandIndex++)
             {
@@ -24,7 +24,7 @@ namespace TopView.Systems
             debugCommands.Clear();
         }
 
-        private static void Apply(ref GameProgressComponent progress, in DebugCommand command)
+        private static void Apply(ref GameProgressSingletonComponent progress, in DebugCommand command)
         {
             switch (command.type)
             {
@@ -38,7 +38,7 @@ namespace TopView.Systems
         }
 
         // int 범위를 넘으면 음수가 되지 않도록 최댓값에서 멈춘다
-        private static void AddGold(ref GameProgressComponent progress, int amount)
+        private static void AddGold(ref GameProgressSingletonComponent progress, int amount)
         {
             if (GoldUtility.Add(ref progress, amount))
             {

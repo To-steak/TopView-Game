@@ -21,7 +21,7 @@ namespace TopView.Systems
         /// <param name="playerLocation">추적과 공격 대상인 플레이어의 위치와 반지름</param>
         /// <param name="random">World의 난수 생성기</param>
         /// <param name="stateChangeRequests">적 상태 변경 요청 큐</param>
-        public static void Tick(EntityStorage storage, in PlayerLocationComponent playerLocation, System.Random random, Queue<EnemyStateChangeRequest> stateChangeRequests)
+        public static void Tick(EntityStorage storage, in PlayerLocationSingletonComponent playerLocation, System.Random random, Queue<EnemyStateChangeRequest> stateChangeRequests)
         {
             bool hasPlayer = playerLocation.hasPlayer;
             Vector3 playerPosition = playerLocation.position;

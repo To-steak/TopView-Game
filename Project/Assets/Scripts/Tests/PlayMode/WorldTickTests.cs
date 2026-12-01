@@ -89,7 +89,7 @@ namespace TopView.Tests.PlayMode
         public IEnumerator EnemyDoesNotFlipStatesWithoutPath()
         {
             EntityStorage storage = _scene.Entities;
-            GameRuleComponent rule = _scene.Rule;
+            GameRuleSingletonComponent rule = _scene.Rule;
             rule.navigationRetryIntervalTicks = NAVIGATION_RETRY_INTERVAL_TICKS;
             _scene.Rule = rule;
             PlaceLocatedPlayer(storage, TEST_ORIGIN);

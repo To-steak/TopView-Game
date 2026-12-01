@@ -119,6 +119,8 @@ Unity의 FixedUpdate / Update / LateUpdate는 App만 받고, App이 지금 씬�
 
 - **데이터는 모두 `Components/`의 struct(`~Component`)로 품는다.** 에디터에서 정하는 설정값은 `[Serializable]`을 붙이고 `~Definition`과 `~Authoring`이 그 struct를 필드로 가진다. 게임 중 바뀌는 런타임 값은 `[Serializable]`을 붙이지 않고 주석에 런타임 값임을 밝힌다. 같은 필드를 두 곳에 정의하지 않는다. 프리팹 등 View용 참조는 struct 밖에 둔다.
   - 이유: 같은 값을 여러 곳에 정의하면 어긋난다. struct라서 복사 한 번으로 칸에 담긴다.
+- **월드에 하나뿐인 컴포넌트는 `~SingletonComponent`로 짓고 `Entity`가 아니라 `World`·`App`의 필드로 둔다.** 마스크 비트를 두지 않고, System은 인자로 받는다.
+  - 이유: 시스템이 상태를 갖지 않게 하면서, 엔티티 칸의 값과 섞이지 않게 한다.
 - **`Components/`는 개념별 하위 폴더로 나눈다.** 소유자(`Player/`, `Enemy/`) 기준으로 나누지 않는다. 한 컴포넌트가 두 폴더에 걸치면 개념이 섞인 것이니 쪼갤지 먼저 묻는다.
   - 이유: 뜻이 같은 데이터가 한 폴더에 모여야 겹치는 필드가 보인다. 소유자로 나누면 같은 데이터가 폴더마다 따로 생긴다.
 

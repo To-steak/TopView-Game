@@ -120,7 +120,7 @@ namespace TopView.Core
             _entities = new EntityStorage(LOOT_CAPACITY, combatantCapacity, combatantCapacity, STRAIGHT_PROJECTILE_CAPACITY, ARC_PROJECTILE_CAPACITY, enemyKindCount, ENEMY_CAPACITY_PER_KIND, ENEMY_PATH_CORNER_CAPACITY, PLAYER_CAPACITY, PLAYER_CAPACITY * playerSpawnRequest.weapons.Length,
                 enemySpawnerSpawnRequests.Length, playerDetectorSpawnRequests.Length);
 
-            _progress = new GameProgressComponent
+            _progress = new GameProgressSingletonComponent
             {
                 phase = GamePhase.Playing,
                 remainingTicks = _rule.timeLimitTicks,

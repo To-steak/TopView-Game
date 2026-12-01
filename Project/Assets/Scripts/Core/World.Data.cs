@@ -23,13 +23,13 @@ namespace TopView.Core
         // 판이 준비되었는지. 판 준비를 마치면 true가 되고, 판을 비우면 false가 된다. false면 틱과 View가 돌지 않고, 판 준비 때 채우는 값은 비어 있다
         private bool _isRoundReady;
         // 게임 규칙 값. 판 시작 때 Definition에서 복사한다
-        private GameRuleComponent _rule;
+        private GameRuleSingletonComponent _rule;
         // 전리품 규칙 값. 판 시작 때 Definition에서 복사한다
-        private LootRuleComponent _lootRule;
+        private LootRuleSingletonComponent _lootRule;
         // 한 판의 진행 상태
-        private GameProgressComponent _progress;
+        private GameProgressSingletonComponent _progress;
         // 이번 틱에 적이 노리는 플레이어의 위치. 매 틱 PlayerLocationSystem이 다시 채운다
-        private PlayerLocationComponent _playerLocation;
+        private PlayerLocationSingletonComponent _playerLocation;
         // 시드 고정 난수 생성기
         private System.Random _random;
         // 입력 명령 버퍼

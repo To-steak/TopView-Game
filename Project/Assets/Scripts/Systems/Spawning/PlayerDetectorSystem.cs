@@ -17,7 +17,7 @@ namespace TopView.Systems
         /// <param name="storage">엔티티 저장소. Position, PlayerDetectorRange, PlayerDetectorState, PlayerDetectorLinks를 가진 칸만 처리하고, playerDetectorState를 고친다</param>
         /// <param name="playerLocation">이번 틱의 플레이어 위치</param>
         /// <param name="enemySpawnerActivationRequests">적 스포너 발동 요청 큐</param>
-        public static void Tick(EntityStorage storage, in PlayerLocationComponent playerLocation, Queue<EnemySpawnerActivationRequest> enemySpawnerActivationRequests)
+        public static void Tick(EntityStorage storage, in PlayerLocationSingletonComponent playerLocation, Queue<EnemySpawnerActivationRequest> enemySpawnerActivationRequests)
         {
             if (!playerLocation.hasPlayer)
             {
@@ -48,7 +48,7 @@ namespace TopView.Systems
         }
 
         // XZ 평면에서 플레이어 캡슐 가장자리가 감지 원에 닿았는지 본다.
-        private static bool IsPlayerInRange(in PositionComponent position, in PlayerDetectorRangeComponent range, in PlayerLocationComponent playerLocation)
+        private static bool IsPlayerInRange(in PositionComponent position, in PlayerDetectorRangeComponent range, in PlayerLocationSingletonComponent playerLocation)
         {
             Vector3 offset = playerLocation.position - position.current;
             offset.y = 0f;

@@ -13,7 +13,7 @@ namespace TopView.Systems
         /// </summary>
         /// <param name="progress">한 판의 진행 상태</param>
         /// <param name="gameOverRequests">게임오버 요청 큐</param>
-        public static void Tick(ref GameProgressComponent progress, Queue<GameOverRequest> gameOverRequests)
+        public static void Tick(ref GameProgressSingletonComponent progress, Queue<GameOverRequest> gameOverRequests)
         {
             if (progress.phase != GamePhase.Playing)
             {

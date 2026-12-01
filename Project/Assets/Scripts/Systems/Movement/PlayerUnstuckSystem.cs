@@ -22,7 +22,7 @@ namespace TopView.Systems
         /// <param name="progress">한 판의 진행 상태</param>
         /// <param name="rule">한 판의 규칙 값</param>
         /// <param name="playerUnstuckCommands">플레이어 탈출 명령 목록</param>
-        public static void Tick(EntityStorage storage, in GameProgressComponent progress, in GameRuleComponent rule, List<PlayerUnstuckCommand> playerUnstuckCommands)
+        public static void Tick(EntityStorage storage, in GameProgressSingletonComponent progress, in GameRuleSingletonComponent rule, List<PlayerUnstuckCommand> playerUnstuckCommands)
         {
             // 판이 끝난 뒤에 늦게 도착한 명령은 정상적으로 무시한다. 같은 틱에 여러 번 들어와도 한 번 옮긴 뒤에는 이미 NavMesh 위라 한 번만 옮긴다
             if (playerUnstuckCommands.Count > 0 && progress.phase == GamePhase.Playing)
@@ -32,7 +32,7 @@ namespace TopView.Systems
             playerUnstuckCommands.Clear();
         }
 
-        private static void MoveAlivePlayers(EntityStorage storage, in GameRuleComponent rule)
+        private static void MoveAlivePlayers(EntityStorage storage, in GameRuleSingletonComponent rule)
         {
             bool hasAlivePlayer = false;
             for (int index = 0; index < storage.entities.Length; index++)
@@ -61,7 +61,7 @@ namespace TopView.Systems
 
         // 지금 XZ에서 가장 가까운 NavMesh 점을 찾고, 캡슐 바닥이 그 점 위에 skinWidth만큼 떠 있는 위치를 돌려준다.
         // 기준 높이보다 아래로 빠졌으면 기준 높이에서 찾아, 빠진 깊이와 상관없이 그 자리 위로 올린다
-        private static bool TryFindDestination(in PositionComponent position, in PlayerMovementComponent movement, Quaternion rotation, in GameRuleComponent rule, out Vector3 destination)
+        private static bool TryFindDestination(in PositionComponent position, in PlayerMovementComponent movement, Quaternion rotation, in GameRuleSingletonComponent rule, out Vector3 destination)
         {
             Vector3 samplePoint = position.current;
             samplePoint.y = Mathf.Max(samplePoint.y, rule.unstuckSampleMinimumHeight);

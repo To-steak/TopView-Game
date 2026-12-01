@@ -37,7 +37,7 @@ namespace TopView.UserInterface.Presenters
         /// </summary>
         /// <param name="isOpen">설정이 열려 있는지</param>
         /// <param name="volume">지금 적용 중인 볼륨</param>
-        public void Present(bool isOpen, in AudioVolumeComponent volume)
+        public void Present(bool isOpen, in AudioVolumeSingletonComponent volume)
         {
             if (!isOpen)
             {

@@ -14,7 +14,7 @@ namespace TopView.Core
         [SerializeField] private AudioSettingsDefinition _audioSettingsDefinition;
 
         // 지금 적용 중인 볼륨. 설정 화면이 보여 주고 바꾼다
-        private AudioVolumeComponent _volume;
+        private AudioVolumeSingletonComponent _volume;
         // 볼륨 반영 실행 상태. Audio Settings Definition이 없으면 null이고, 이때는 볼륨을 반영하지도 저장하지도 않는다
         private AudioVolumeViewContext _audioVolumeViewContext;
 
@@ -25,7 +25,7 @@ namespace TopView.Core
             {
                 // 저장된 볼륨을 1로 덮어쓰지 않도록 저장도 하지 않는다
                 Debug.LogWarning("App >> Audio Settings Definition이 연결되어 있지 않아 저장된 볼륨을 반영하지 않고, 설정 화면의 볼륨을 1로 보이며 저장하지 않는다.");
-                _volume = new AudioVolumeComponent { musicVolume = 1f, soundEffectVolume = 1f };
+                _volume = new AudioVolumeSingletonComponent { musicVolume = 1f, soundEffectVolume = 1f };
                 return;
             }
 
